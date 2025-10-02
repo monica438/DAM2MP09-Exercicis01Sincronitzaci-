@@ -38,7 +38,17 @@ class ParkingLot {
 
     public void enter(int carId) throws InterruptedException {
         System.out.println("Cotxe " + carId + " intentant entrar...");
-        spots.acquire();
+
+        // Si no hi ha permisos disponibles, informem que el cotxe espera
+        if (!spots.tryAcquire()) {
+            System.out.println("Cotxe " + carId + " espera: aparcament ple.");
+            spots.acquire(); // Ara sí, esperar fins que hi hagi lloc
+        } else {
+            // Ja havia lloc, però igual fem un missatge per coherència
+            System.out.println("Cotxe " + carId + " ha entrat sense esperar.");
+        }
+
+        // Un cop ha adquirit el permís
         System.out.println("Cotxe " + carId + " ha entrat a l'aparcament.");
     }
 
